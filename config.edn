@@ -1,7 +1,4 @@
 {
- ;;:emacs-notify true
- ;;:cljfmt false
- ;;:dispatch-agent-context true
  :write-file-guard :partial-read
 
  :prompts {"prompt-name" {:description "What this prompt does"
@@ -29,7 +26,6 @@
            :description "Researches code patterns and finds examples"
            :system-message "You are a research specialist. Find patterns, examples,
                            and analyze structure. Be thorough and provide specific locations."
-           ;;:model :anthropic/fast
            :context true
            :memory-size false          ; Explicitly stateless
            :enable-tools [:grep :glob-files :read-file :clojure-inspect-project]
