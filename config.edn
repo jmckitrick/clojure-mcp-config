@@ -1,17 +1,21 @@
 {
  :write-file-guard :partial-read
 
- :prompts {"prompt-name" {:description "What this prompt does"
-                          :args [{:name "param1"
-                                  :description "Description of param1"
-                                  :required? true}]
-                          :content "Template content with {{param1}}"}
-
-           "debug-help" {:description "Help debug issues in Clojure namespaces"
+ :prompts {"debug-help" {:description "Help debug issues in Clojure namespaces"
                          :args [{:name "namespace" :description "Namespace with issue" :required? true}
                                 {:name "error" :description "Error message" :required? false}
                                 {:name "context" :description "Additional context" :required? false}]
                          :file-path ".clojure-mcp/prompts/debug-help.md"}}
+
+ :resources {"my-coding-guidelines" {:description "Coding guidelines"
+                                     :file-path ".clojure-mcp/resources/guidelines.md"}}
+
+ :models {:anthropic/my-reasoning-claude {:model-name "claude-3-5-sonnet-20241022"
+                                          :max-tokens 8192
+                                          :thinking {:enabled true
+                                                     :return true
+                                                     :send true
+                                                     :budget-tokens 4096}}}
 
  :agents [{:id :my-agent
            :name "my_agent"
@@ -26,8 +30,9 @@
            :description "Researches code patterns and finds examples"
            :system-message "You are a research specialist. Find patterns, examples,
                            and analyze structure. Be thorough and provide specific locations."
+           ;;:model :anthropic/my-reasoning-claude
            :context true
-           :memory-size false          ; Explicitly stateless
+           :memory-size false           ; Explicitly stateless
            :enable-tools [:grep :glob-files :read-file :clojure-inspect-project]
            :disable-tools nil}]
 
