@@ -1,40 +1,12 @@
 {
  :write-file-guard :partial-read
 
+ :resources {"my-coding-guidelines" {:description "Coding guidelines"
+                                     :file-path ".clojure-mcp/resources/guidelines.md"}}
+
  :prompts {"debug-help" {:description "Help debug issues in Clojure namespaces"
                          :args [{:name "namespace" :description "Namespace with issue" :required? true}
                                 {:name "error" :description "Error message" :required? false}
                                 {:name "context" :description "Additional context" :required? false}]
                          :file-path ".clojure-mcp/prompts/debug-help.md"}}
-
- :resources {"my-coding-guidelines" {:description "Coding guidelines"
-                                     :file-path ".clojure-mcp/resources/guidelines.md"}}
-
- :models {:anthropic/my-reasoning-claude {:model-name "claude-3-5-sonnet-20241022"
-                                          :max-tokens 8192
-                                          :thinking {:enabled true
-                                                     :return true
-                                                     :send true
-                                                     :budget-tokens 4096}}}
-
- :agents [{:id :my-agent
-           :name "my_agent"
-           :description "A custom agent for specific tasks"
-           :system-message "You are a helpful assistant specialized in..."
-           :context true
-           :enable-tools [:read-file :grep] ; Must explicitly list tools
-           :disable-tools nil}
-
-          {:id :research-agent
-           :name "research_agent"
-           :description "Researches code patterns and finds examples"
-           :system-message "You are a research specialist. Find patterns, examples,
-                           and analyze structure. Be thorough and provide specific locations."
-           ;;:model :anthropic/my-reasoning-claude
-           :context true
-           :memory-size false           ; Explicitly stateless
-           :enable-tools [:grep :glob-files :read-file :clojure-inspect-project]
-           :disable-tools nil}]
-
- :tools-config {:dispatch_agent {:memory-size false}} ; Make dispatch agent stateless
- }
+}
