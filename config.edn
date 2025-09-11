@@ -1,12 +1,32 @@
-{
- :write-file-guard :partial-read
+{:write-file-guard :partial-read
 
- :resources {"my-coding-guidelines" {:description "Coding guidelines"
-                                     :file-path ".clojure-mcp/resources/guidelines.md"}}
+ :resources
+ {"my-coding-guidelines" {:description "Coding guidelines"
+                          :file-path ".clojure-mcp/resources/guidelines.md"}}
 
- :prompts {"debug-help" {:description "Help debug issues in Clojure namespaces"
-                         :args [{:name "namespace" :description "Namespace with issue" :required? true}
-                                {:name "error" :description "Error message" :required? false}
-                                {:name "context" :description "Additional context" :required? false}]
-                         :file-path ".clojure-mcp/prompts/debug-help.md"}}
-}
+ :prompts
+ {"ux-dev" {:description "New front-end development"
+            :args [{:name "namespace" :description "Namespace to start" :required? true}
+                   {:name "view" :description "View function" :required? false}
+                   {:name "feature" :description "Feature to implement" :required? true}]
+            :file-path ".clojure-mcp/prompts/ux-dev.md"}
+  "backend-dev" {:description "New back-end development"
+                 :args [{:name "namespace" :description "Namespace to start" :required? true}
+                        {:name "feature" :description "Feature to implement" :required? true}]
+                 :file-path ".clojure-mcp/prompts/ux-dev.md"}
+  "debug-help" {:description "Help debug issues in Clojure namespaces"
+                :args [{:name "namespace" :description "Namespace with issue" :required? true}
+                       {:name "error" :description "Error message" :required? false}
+                       {:name "context" :description "Additional context" :required? false}]
+                :file-path ".clojure-mcp/prompts/debug-help.md"}
+
+  "comment-cleanup" {:description "Cleanup comments that have no value"
+                     :args [{:name "filename" :description "Filename to read" :required? true}]
+                     :content "Review the file {{filename}} and delete useless or obsolete comments."}
+
+  "pr-review" {:description "Help me do a code review of a pull request"
+               :content "Review the changes in this branch and help me do a code review for a colleague."}}
+
+ ;;:disable-resources ["my-coding-guidelines"]
+ ;;:disable-prompts ["debug-help" "comment-cleanup" "pr-review"]
+ }
