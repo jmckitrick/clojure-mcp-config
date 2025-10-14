@@ -1,22 +1,11 @@
 {:write-file-guard :partial-read
-
+ ;; dtd project-level
  :resources
  {"my-coding-guidelines" {:description "Coding guidelines"
                           :file-path ".clojure-mcp/resources/guidelines.md"}}
 
  :prompts
- {"ux-dev" {:description "New front-end development"
-            :args [{:name "namespace" :description "Namespace to start" :required? true}
-                   {:name "view" :description "View function" :required? false}
-                   {:name "feature" :description "Feature to implement" :required? true}]
-            :file-path ".clojure-mcp/prompts/ux-dev.md"}
-
-  "backend-dev" {:description "New back-end development"
-                 :args [{:name "namespace" :description "Namespace to start" :required? true}
-                        {:name "feature" :description "Feature to implement" :required? true}]
-                 :file-path ".clojure-mcp/prompts/ux-dev.md"}
-
-  "debug-help" {:description "Help debug issues in Clojure namespaces"
+ {"debug-help" {:description "Help debug issues in Clojure namespaces"
                 :args [{:name "namespace" :description "Namespace with issue" :required? true}
                        {:name "error" :description "Error message" :required? false}
                        {:name "context" :description "Additional context" :required? false}]
@@ -27,8 +16,25 @@
                      :content "Review the file {{filename}} and delete useless or obsolete comments."}
 
   "pr-review" {:description "Help me do a code review of a pull request"
-               :content "Review the changes in this branch and help me do a code review for myself or a colleague."}}
+               :content "Review the changes in this branch and help me do a code review for myself or a colleague."}
 
- ;;:disable-resources ["my-coding-guidelines"]
- ;;:disable-prompts ["debug-help" "comment-cleanup" "pr-review"]
- }
+  "clojure" {:description "Setup claude for clojure"
+             :content "Use clojure-specific tools and both REPLs when possible."}
+
+  "ux-dev" {:description "New front-end development"
+            :args [{:name "namespace" :description "Namespace to start" :required? true}
+                   {:name "view" :description "View function" :required? false}
+                   {:name "feature" :description "Feature to implement" :required? true}]
+            :file-path ".clojure-mcp/prompts/ux-dev.md"}
+
+  "backend-dev" {:description "New back-end development"
+                 :args [{:name "namespace" :description "Namespace to start" :required? true}
+                        {:name "feature" :description "Feature to implement" :required? true}]
+                 :file-path ".clojure-mcp/prompts/ux-dev.md"}
+
+  "research" {:description "Research EXPERIMENTAL"
+              :file-path ".clojure-mcp/prompts/research-1.md"}}
+
+ ;;:allowed-directories ["." ".clojure-mcp" "~/projects/clojure-mcp-config"]
+ :disable-resources []
+ :disable-prompts []}

@@ -12,4 +12,4 @@ Use re-frame best practices.
 
 Prefer namespaced keywords for re-frame events and subscriptions.
 
-If we are having issues getting the styling correct, clear out the context and start fresh.
+If we are having issues getting the styling to work correctly, clear out the context and start fresh.
