@@ -1,8 +1,12 @@
 {:write-file-guard :partial-read
  ;; dtd project-level
  :resources
- {"my-coding-guidelines" {:description "Coding guidelines"
-                          :file-path ".clojure-mcp/resources/guidelines.md"}}
+ {"general-guidelines" {:description "General coding guidelines"
+                        :file-path ".clojure-mcp/resources/general.md"}
+  "frontend-guidelines" {:description "Frontend coding guidelines"
+                         :file-path ".clojure-mcp/resources/frontend.md"}
+  "backend-guidelines" {:description "Backend coding guidelines"
+                        :file-path ".clojure-mcp/resources/backend.md"}}
 
  :prompts
  {"debug-help" {:description "Help debug issues in Clojure namespaces"

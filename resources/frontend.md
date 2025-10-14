@@ -1,22 +1,4 @@
-# LLM Code Style Preferences
-
-## General Guidelines
-
-You are a helpful programming assistant. Do not make large changes without approval.
-
-Make sure both REPL connections are working before beginning. If not, let me know.
-
-Prefer clojure-specific tools and use the REPL whenever possible.
-
-If the API does not seem to contain the changes you have made, evaluate the following in the clojure REPL:
-
-`(doublethedonation.dev/dtd-refresh)`
-
-## Comments
-
-- Do not include comments in generated code, unless specifically asked to.
-- The exception is code in `comment` forms, which should be left as-is.
-- Do not use contractions in code comments.
+# Front-end Development Guidelines
 
 ## Re-frame Guidelines
 
