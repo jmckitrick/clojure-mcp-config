@@ -290,3 +290,117 @@ Use `icon-` prefix for all custom icons:
 2. Use the `icon-` prefix followed by the icon name
 3. Test the icon displays correctly before committing
 4. Follow established styling patterns for consistency
+
+## DataTables Integration
+
+### Render Functions
+
+**Render functions must return HTML strings, not Hiccup:**
+```clojure
+;; âœ… CORRECT
+(defn render-company [data type row]
+  (str (obj/get row "company_name")
+       (when (obj/get row "employer_append?")
+         "<span class='badge'>EA</span>")))
+
+;; âŒ WRONG - Don't return Hiccup
+[:span (obj/get row "company_name")]
+```
+
+### State Persistence
+
+**DataTable redraws clear DOM state. Use external atoms:**
+```clojure
+(let [enabled-emails (reagent/atom #{})]
+  (defn render-toggle [email]
+    (let [checked? (contains? @enabled-emails email)]
+      (str "<input type='checkbox' "
+           (when checked? "checked ")
+           "/>"))))
+```
+
+### Event Delegation
+
+**Use `.on()` for dynamically generated content:**
+```clojure
+(.on ^js/DataTable table "click" ".icon-class"
+  (fn [e]
+    (let [row (.closest (.-target e) "tr")
+          data (.data (.row dt row))]
+      (handle-click data))))
+```
+
+## Bootstrap Patterns
+
+### Tooltips
+
+**Use manual trigger for programmatic control:**
+```clojure
+(let [tooltip (js/bootstrap.Tooltip. element
+                #js {:trigger "manual"
+                     :html true
+                     :title content})]
+  (.show tooltip)
+  ;; Style after show to avoid flash
+  (js/setTimeout
+    #(when-let [inner (js/document.querySelector ".tooltip.show .tooltip-inner")]
+       (set! (.-style.textAlign inner) "left"))
+    0))
+```
+
+**Always dispose to prevent memory leaks:**
+```clojure
+(when-let [existing (js/bootstrap.Tooltip.getInstance element)]
+  (.dispose existing))
+```
+
+### Modals and Reactivity
+
+**Modals interfere with reactive rendering. Set state before showing:**
+```clojure
+;; âœ… CORRECT - set value first
+(defn show-modal [email]
+  (reset! modal-email email)
+  (.show (js/bootstrap.Modal. (js/document.getElementById "myModal"))))
+
+;; âŒ WRONG - dereferencing in modal body causes issues
+[:div.modal-body [:p @pending-email]]
+```
+
+### Click-Outside Handlers
+
+**Manage listeners in lifecycle methods:**
+```clojure
+(let [handle-click (fn [e]
+                      (when-not (.closest (.-target e) ".popup")
+                        (reset! visible? false)))]
+  (reagent/create-class
+    {:component-did-update
+     (fn [this]
+       (if @visible?
+         (js/document.addEventListener "click" handle-click)
+         (js/document.removeEventListener "click" handle-click)))
+
+     :component-will-unmount
+     (fn [this]
+       (js/document.removeEventListener "click" handle-click))
+
+     :reagent-render
+     (fn [visible?] [:div.popup ...])}))
+```
+
+## Domain-Specific Conventions
+
+### Workplace Giving Terminology
+
+- **EA** = Employer Append
+- **WG** = Workplace Giving
+- **MG** = Matching Gifts
+- **VG** = Volunteer Grants
+
+### Confidence Scoring
+
+Use consistent thresholds across the application:
+- **Fair** (0-50): warning color
+- **Good** (51-80): info color
+- **Excellent** (81-100): success color

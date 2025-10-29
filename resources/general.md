@@ -17,3 +17,11 @@ If the API does not seem to contain the changes you have made, evaluate the foll
 - Do not include comments in generated code, unless specifically asked to.
 - The exception is code in `comment` forms, which should be left as-is.
 - Do not use contractions in code comments.
+
+## Code Style
+
+- **Prefer self-documenting code** over extensive comments
+- **Extract magic numbers** into named constants
+- **Follow DRY principle** - extract duplicates to shared utilities
+  - Common location: `doublethedonation.common.components`
+  - Create `.cljc` files for code shared between backend and frontend
