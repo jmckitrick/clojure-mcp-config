@@ -85,8 +85,8 @@ When moving state from re-frame to local:
 
 ### Database State Keywords
 
-- **Use regular keywords (not namespaced) for re-frame db state keys**
-- **Use namespaced keywords (`::`) for events and subscriptions only**
+- **Use regular keywords (not namespaced) for new re-frame db state keys**
+- **Use namespaced keywords (`::`) for new events and subscriptions only**
 - **Use deep nesting as needed to avoid conflicts** - organize db state under module-specific keys (like `:wg-insights`)
 - This separation makes it clear when you're referencing events/subscriptions vs db state
 

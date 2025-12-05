@@ -1,5 +1,7 @@
 {:write-file-guard :partial-read
  ;; dtd project-level
+ :cljfmt false
+ :enable-tools [:clojure-eval]          ; experimental for light
  :resources
  {"general-guidelines" {:description "General coding guidelines"
                         :file-path ".clojure-mcp/resources/general.md"}
